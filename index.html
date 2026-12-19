@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Image Gallery</title>
+</head>
+<body>
+<!-- Hintergrundmusik (MP3 im selben Ordner wie index.html) -->
+    <audio id="bgMusic" src="background.mp3" loop preload="auto"></audio>
+
+    <!-- Dezenter Steuer-Button -->
+    <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">
+        Musik starten
+    </button>
+
+    <div class="full-img" id="fullImgBox">
+        <img src="img1.jpg" id="fullImg">
+        <span onclick="closeFullImg()">X</span>
+    </div>
+
+    <div class="img-gallery">
+        <img src="img1.jpg" onclick="openFullImg(this.src)">
+        <img src="img2.jpg" onclick="openFullImg(this.src)"> 
+        <img src="img3.jpg" onclick="openFullImg(this.src)">
+        <img src="img4.webp" onclick="openFullImg(this.src)">
+        <img src="img5.jpg" onclick="openFullImg(this.src)">
+        <img src="img6.jpg" onclick="openFullImg(this.src)">
+        <img src="img7.jpg" onclick="openFullImg(this.src)">
+        <img src="img8.webp" onclick="openFullImg(this.src)">
+        <img src="img9.webp" onclick="openFullImg(this.src)">
+        <img src="img10.webp" onclick="openFullImg(this.src)">
+        <img src="img11.webp" onclick="openFullImg(this.src)">
+        <img src="img12.webp" onclick="openFullImg(this.src)">
+        <img src="img13.webp" onclick="openFullImg(this.src)">
+        <img src="img14.webp" onclick="openFullImg(this.src)">
+        <img src="img15.webp" onclick="openFullImg(this.src)">
+        <img src="img16.webp" onclick="openFullImg(this.src)">
+        <img src="img17.webp" onclick="openFullImg(this.src)">
+        <img src="img18.webp" onclick="openFullImg(this.src)">
+    </div>
+
+<script>
+    
+    var fullImgBox = document.getElementById("fullImgBox");
+    var fullImg = document.getElementById("fullImg");
+    const bgMusic = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+
+        bgMusic.volume = 0.35; // Angenehme Lautstärke (0.0 bis 1.0)
+
+        function updateMusicButton() {
+            const isPlaying = !bgMusic.paused;
+            musicToggle.textContent = isPlaying ? "Musik pause" : "Musik starten";
+            musicToggle.setAttribute("aria-pressed", String(isPlaying));
+        }
+
+        musicToggle.addEventListener("click", async () => {
+            if (bgMusic.paused) {
+                try {
+                    await bgMusic.play();
+                } catch (err) {
+                    console.warn("Audio konnte nicht gestartet werden:", err);
+                }
+            } else {
+                bgMusic.pause();
+            }
+            updateMusicButton();
+        });
+    
+    function openFullImg(pic) {
+        fullImgBox.style.display = "flex";
+        fullImg.src = pic;
+    }
+    
+ // Optional: Musik beim ersten Bildklick automatisch starten, falls noch aus
+            if (bgMusic.paused) {
+                bgMusic.play().then(updateMusicButton).catch(() => {});
+            }
+        
+
+    function closeFullImg() {
+        fullImgBox.style.display = "none";
+
+    }   
+    
+</script>
+
+</body>
+</html>
